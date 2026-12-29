@@ -33,7 +33,8 @@ public final class LoggingHttpRequestWebReader {
 				Map.of(PreDefinition.HTTP_Method, request.getMethod()),
 				Map.of(PreDefinition.HTTP_RequestURL, request.getRequestURL().toString()),
 				Map.of(PreDefinition.HTTP_Headers, headerValues),
-				Map.of(PreDefinition.HTTP_Body, request.getParameterMap()));
+				Map.of(PreDefinition.HTTP_Parameters, request.getParameterMap()));
+			//It doesnt print POST payload into logs because structural data has to go through @Logging.
 		}
 
 		String skip = request.getHeader(PreDefinition.HTTP_HEADER_STEP_LOG_SKIP);
